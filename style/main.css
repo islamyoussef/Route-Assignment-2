@@ -47,64 +47,16 @@ p {
     color: var(--para);
 }
 
+a{
+    text-decoration: none;
+}
+
 /* Common */
 .w-100 {
-    width: 100%;
-    padding: 50px 0;
+    width: 100%;    
 }
-
 .w-50 {
     width: 50%;
-}
-
-.labels {
-    padding: 5px 15px;
-    border-radius: var(--radius);
-    color: white;
-    font-size: 14px;
-    font-weight: 700;
-}
-
-.label-dark {
-    background-color: var(--purple-dark);
-}
-
-.label-light {
-    background-color: var(--purple-light);
-}
-
-.label-red {
-    background-color: rgb(253, 210, 210);
-    color: red;
-}
-
-.btns {
-    padding: 10px 15px;
-    border-radius: var(--radius);
-    font-size: 16px;
-    font-weight: 700;
-}
-
-.btn-dark {
-    border: none;
-    background-color: var(--purple-dark);
-    color: white;
-}
-
-.btn-dark:hover {
-    cursor: pointer;
-    padding: 10px 17px;
-}
-
-.btn-light {
-    background-color: transparent;
-    color: var(--footer-bg);
-    border: 0.5px solid var(--borders);
-}
-
-.btn-light:hover {
-    cursor: pointer;
-    padding: 12px 17px;
 }
 
 .clr {
@@ -114,17 +66,70 @@ p {
 .container {
     width: 72rem;
     margin: 0 auto;
-    padding: 10px 0px;
+    padding: 50px 0px;
 }
 
-/* sec-navbar */
+.labels {
+    padding: 5px 15px;
+    border-radius: var(--radius);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
+.label-dark {
+    background-color: var(--purple-dark);
+}
+.label-light {
+    background-color: var(--purple-light);
+}
+.label-red {
+    background-color: rgb(253, 210, 210);
+    color: red;
+}
+
+.btns {
+    padding: 15px 15px;
+    border-radius: var(--radius);
+    font-size: 18px;
+    font-weight: 700;
+    transition: all 0.3s;
+}
+.btns:hover {
+    cursor: pointer;
+    transform: scale(1.03);
+}
+.btn-dark {
+    border: 0.5px solid var(--purple-dark);
+    background-color: var(--purple-dark);
+    color: white;    
+}
+.btn-dark:hover {
+    border: 0.5px solid var(--purple-dark);
+    background-color: white;
+    color: var(--purple-dark);    
+}
+.btn-light {
+    background-color: white;
+    color: var(--purple-dark);
+    border: 0.5px solid var(--purple-light);    
+}
+.btn-light:hover {
+    background-color: var(--purple-dark);
+    color: white;
+    border: 0.5px solid white;
+}
+
+/* sec-navbar ******************************************** */
 #sec-navbar {
     padding: 0px 0;
     background-color: var(--purple-lighter);
     border-bottom: 0.5px solid var(--borders);
-
     z-index: 1;
     position: fixed;
+}
+
+#sec-navbar .container{
+    padding: 10px 0px;
 }
 
 #sec-navbar span {
@@ -138,6 +143,7 @@ p {
 }
 
 #sec-navbar .container .left-box img {
+    width: 35px;
     float: left;
 }
 
@@ -148,6 +154,7 @@ p {
     margin-left: 10px;
 }
 
+/* right-box */
 #sec-navbar .right-box {
     width: 50%;
     float: right;
@@ -166,23 +173,22 @@ p {
 }
 
 #nav-menu-h a {
-    text-decoration: none;
     font-size: 16px;
     font-weight: 500;
-    color: var(--para);
-
+    padding-bottom: 5px;
+    color: var(--para);    
+    transition: all 0.3s;
 }
-
+#nav-menu-h a.active,
 #nav-menu-h a:hover {
     color: var(--purple-dark);
-
-    padding-bottom: 5px;
     border-bottom: 2px solid var(--purple-dark);
+    /*text-decoration: underline;*/    
 }
 
-/* sec-hero */
+/* sec-hero ******************************************** */
 #sec-hero {
-    padding: 150px 0;
+    padding: 150px 0 100px 0;
 }
 
 #sec-hero .container .left-box {
@@ -193,6 +199,11 @@ p {
     background-color: transparent;
     margin-right: 35px;
     float: left;
+
+    transition: all 0.3s;
+}
+#sec-hero .container .left-box:hover{
+    box-shadow: 5px 5px 10px 2px var(--borders);
 }
 
 #sec-hero .container .left-box img {
@@ -207,14 +218,19 @@ p {
     margin-top: 25px;
 }
 
+/* right-box */
 #sec-hero .container .right-box {
     width: 50%;
-    padding-top: 30px;
+    padding-top: 10px;
     float: right;
 }
 
 #sec-hero .container .right-box .lbl-offer {
     font-size: 16px;
+}
+
+#sec-hero .container .right-box p{
+    text-align: justify;
 }
 
 #sec-hero .container .right-box .lbl-pricenet {
@@ -230,10 +246,10 @@ p {
 
 #sec-hero .container .right-box .btns {
     width: 90%;
-    margin: 10px 0;
+    margin: 10px 0;    
 }
 
-/* sec-compare */
+/* sec-compare ******************************************** */
 #sec-compare {
     padding: 50px 0px;
     background-color: var(--purple-lighter);
@@ -266,7 +282,7 @@ p {
     margin-bottom: 5px;
 }
 
-/* sec-features */
+/* sec-features ******************************************** */
 #sec-features {
     padding: 50px 0px;
     background-color: var(--purple-lighter);
@@ -288,6 +304,10 @@ p {
     background-color: white;
     padding: 20px 15px;
     border-radius: var(--radius);
+    transition: all 0.5s;
+}
+.feature-box .feature-layer:hover{
+    box-shadow: 5px 5px 10px 2px var(--borders);
 }
 
 .feature-box i {
@@ -381,7 +401,7 @@ p {
 
 /* explore-box */
 .explore-box {
-
+line-height: 50px;
     color: white;
     border-radius: var(--radius);
 }
@@ -415,19 +435,17 @@ p {
 
 .btnExplore {
     width: 25%;
-    margin-top: 25px;
+    margin-top: 35px;
     float: right;
+    transition: 0.5s;
+}
+.btnExplore:hover {
+    transform: scale(1.03);
 }
 
-/* sec-customer */
-#sec-customer {}
-
+/* sec-customer ******************************************** */
 #sec-customer .container {
     text-align: center;
-}
-
-#sec-customer .container p {
-    margin-bottom: 50px;
 }
 
 #sec-customer .container .left-box {
@@ -459,35 +477,25 @@ p {
     border-radius: 15px 15px 15px 15px;
     float: left;
 }
-
 .orange-bar {
     height: 10px;
     border-radius: 15px 15px 15px 15px;
+    background-color: var(--golden);
 }
-
 .fill-78 {
     width: 78px;
-    background-color: orange;
 }
-
 .fill-15 {
     width: 15px;
-    background-color: orange;
 }
-
 .fill-5 {
     width: 5px;
-    background-color: orange;
 }
-
 .fill-1 {
     width: 2.5px;
-    background-color: orange;
 }
-
 .fill-0 {
     width: 1.5px;
-    background-color: orange;
 }
 
 .h-bar .left-star {
@@ -545,7 +553,11 @@ p {
     margin: 0px 15px 25px;
     border: 2px solid var(--borders);
     border-radius: var(--radius);
+    transition: all 0.5s;
 }
+.customer:hover{
+    box-shadow: 2px 4px 10px 0px var(--borders);
+} 
 
 .customer-row1 .img-name img {
     margin-top: 20px;
@@ -590,7 +602,12 @@ p {
     margin: 10px 10px;
 }
 
-
+.customer p {
+    text-align: justify;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 29px;
+}
 /* sec-item ******************************************** */
 #sec-item {
     background-color: var(--purple-lighter);
@@ -598,7 +615,7 @@ p {
 
 #sec-item .container {
     text-align: center;
-    padding-bottom: 25px;
+    padding-bottom: 50px;
 }
 
 #btn-view-all {
@@ -616,14 +633,19 @@ p {
     width: 25%;
     min-height: 400px;
     padding: 15px 5px 0px;
-    float: left;
+    float: left;    
 }
-
+#sec-item .items .item .btns{
+    font-size: 12px;
+    padding: 10px 15px;
+}
 #sec-item .items .item .item-inner-box {
-    padding: 5px;
+    padding: 5px 7px 15px 7px;
     background-color: white;
     border: 1px solid var(--borders);
     border-radius: var(--radius);
+    
+    box-shadow: 2px 2px 5px 2px var(--borders);
 }
 
 #sec-item .items .item .img-product {
@@ -657,10 +679,10 @@ p {
     width: 75%;
     border-radius: var(--radius);
     padding: 3px;
+    transition: all 0.4s;
 }
-
 #sec-item .items .item .img-product img:hover {
-    padding: 0px;
+    transform: scale(1.05);
 }
 
 #sec-item .items .item p {
@@ -678,16 +700,15 @@ p {
     margin-right: 50px;
 }
 
-
 /* sec-footer ******************************************** */
 #sec-footer {
     background-color: var(--footer-bg);
     padding-top: 25px;
 }
 
-#sec-footer .logo-box {}
-
-#sec-footer .logo-box img {}
+#sec-footer .container{
+    margin-bottom: 0px;
+}
 
 #sec-footer h3 {
     color: var(--purple-lighter);
@@ -712,8 +733,12 @@ p {
 #sec-footer p {
     color: var(--purple-lighter);
     font-size: 16px;
+    text-align: justify;
 }
 
+#logo-box img{
+    width:35px;
+}
 #DJI {
     padding-top: 25px;
     font-size: 24px;
@@ -729,6 +754,7 @@ p {
     border-radius: 10px;
     background-color: #232830;
     margin-right: 10px;
+    transition: all 0.7s;
 }
 
 .social-media .facebook:hover {
@@ -751,7 +777,7 @@ p {
 #sec-footer .footer-row1 .footer-col2,
 #sec-footer .footer-row1 .footer-col3,
 #sec-footer .footer-row1 .footer-col4 {
-    padding-left: 15px;
+    padding-left: 35px;
 }
 
 #sec-footer .footer-row1 .footer-col2 ul,
@@ -801,8 +827,8 @@ p {
 #sec-footer .footer-row2 .right-box {
     background-color: var(--footer-bg);
     width: 50%;
-    float: right;
     text-align: right;
+    float: right;
 }
 
 .payments {
@@ -814,4 +840,8 @@ p {
     max-height: 50px;
     width: 100px;
     display: inline-block;
+}
+
+#sec-footer [alt *= "Master card"]{
+    width: 70px;
 }
